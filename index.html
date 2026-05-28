@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- saved from url=(0067)file:///C:/Users/Antonin.Prikryl/Downloads/shift-tracker%20(1).html -->
-<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-
+<html lang="en">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shift Tracker</title>
-<link href="./index_files/css2" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -27,365 +27,175 @@
     --amber: #f0a500;
     --amber-dim: #4a3200;
     --amber-bg: #1e1500;
-    --blue: #4f9cf9;
     --radius: 10px;
     --radius-sm: 6px;
   }
 
   html { font-size: 16px; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'DM Sans', sans-serif;
-    min-height: 100vh;
-    padding: 0;
-  }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; min-height: 100vh; padding: 0; }
 
-  /* Layout */
-  .app-shell {
-    display: grid;
-    grid-template-columns: 260px 1fr;
-    grid-template-rows: auto 1fr;
-    min-height: 100vh;
-  }
+  .app-shell { display: grid; grid-template-columns: 260px 1fr; grid-template-rows: auto 1fr; min-height: 100vh; }
 
   /* Sidebar */
-  .sidebar {
-    background: var(--bg2);
-    border-right: 1px solid var(--border);
-    grid-row: 1 / 3;
-    padding: 2rem 1.25rem;
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-  }
-
-  .logo {
-    font-family: 'DM Mono', monospace;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--text3);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
+  .sidebar { background: var(--bg2); border-right: 1px solid var(--border); grid-row: 1 / 3; padding: 2rem 1.25rem; display: flex; flex-direction: column; gap: 2rem; }
+  .logo { font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 500; color: var(--text3); letter-spacing: 0.12em; text-transform: uppercase; }
   .logo span { color: var(--green); }
-
   .sidebar-section { display: flex; flex-direction: column; gap: 8px; }
-  .sidebar-label {
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--text3);
-    padding: 0 4px;
-    margin-bottom: 2px;
-  }
+  .sidebar-label { font-size: 10px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text3); padding: 0 4px; margin-bottom: 2px; }
 
-  .setting-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 8px 10px;
-    background: var(--bg3);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    gap: 8px;
-  }
+  .setting-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-sm); gap: 8px; }
   .setting-row label { font-size: 13px; color: var(--text2); white-space: nowrap; }
-  .setting-row input {
-    background: var(--bg4);
-    border: 1px solid var(--border2);
-    color: var(--text);
-    font-family: 'DM Mono', monospace;
-    font-size: 14px;
-    width: 80px;
-    padding: 4px 8px;
-    border-radius: 4px;
-    text-align: right;
-    outline: none;
-    transition: border-color 0.15s;
-  }
+  .setting-row input { background: var(--bg4); border: 1px solid var(--border2); color: var(--text); font-family: 'DM Mono', monospace; font-size: 14px; width: 80px; padding: 4px 8px; border-radius: 4px; text-align: right; outline: none; transition: border-color 0.15s; }
   .setting-row input:focus { border-color: var(--green); }
 
-  .surplus-display {
-    padding: 14px 12px;
-    background: var(--bg3);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-  }
+  .surplus-display { padding: 14px 12px; background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius); }
   .surplus-display .s-label { font-size: 11px; color: var(--text3); margin-bottom: 6px; letter-spacing: 0.05em; }
-  .surplus-display .s-value {
-    font-family: 'DM Mono', monospace;
-    font-size: 28px;
-    font-weight: 500;
-    line-height: 1;
-  }
+  .surplus-display .s-value { font-family: 'DM Mono', monospace; font-size: 28px; font-weight: 500; line-height: 1; }
   .surplus-display .s-value.pos { color: var(--green); }
   .surplus-display .s-value.neg { color: var(--red); }
   .surplus-display .s-value.zero { color: var(--text3); }
   .surplus-display .s-sub { font-size: 12px; color: var(--text3); margin-top: 4px; }
 
-  .sidebar-btn {
-    display: block;
-    width: 100%;
-    padding: 9px 12px;
-    background: transparent;
-    border: 1px solid var(--border2);
-    border-radius: var(--radius-sm);
-    color: var(--text2);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 13px;
-    cursor: pointer;
-    text-align: left;
-    transition: all 0.15s;
-  }
-  .sidebar-btn:hover { background: var(--bg3); color: var(--text); border-color: var(--border2); }
+  .sidebar-btn { display: block; width: 100%; padding: 9px 12px; background: transparent; border: 1px solid var(--border2); border-radius: var(--radius-sm); color: var(--text2); font-family: 'DM Sans', sans-serif; font-size: 13px; cursor: pointer; text-align: left; transition: all 0.15s; }
+  .sidebar-btn:hover { background: var(--bg3); color: var(--text); }
 
   /* Topbar */
-  .topbar {
-    background: var(--bg2);
-    border-bottom: 1px solid var(--border);
-    padding: 1rem 2rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .topbar-date {
-    font-family: 'DM Mono', monospace;
-    font-size: 13px;
-    color: var(--text3);
-  }
-  .topbar-date strong { color: var(--text2); font-weight: 400; }
+  .topbar { background: var(--bg2); border-bottom: 1px solid var(--border); padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between; }
+  .topbar-date { font-family: 'DM Mono', monospace; font-size: 13px; color: var(--text3); }
 
   /* Main */
-  .main {
-    padding: 2rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
+  .main { padding: 2rem; display: flex; flex-direction: column; gap: 1.5rem; }
 
   /* Cards */
-  .card {
-    background: var(--bg2);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1.5rem;
-  }
-  .card-title {
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--text3);
-    margin-bottom: 1.25rem;
-  }
+  .card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; }
+  .card-title { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text3); margin-bottom: 1.25rem; }
 
-  /* Today arrival */
-  .arrival-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-  .time-input {
-    background: var(--bg3);
-    border: 1px solid var(--border2);
-    border-radius: var(--radius-sm);
-    color: var(--text);
-    font-family: 'DM Mono', monospace;
-    font-size: 28px;
-    font-weight: 300;
-    width: 130px;
-    padding: 10px 14px;
-    outline: none;
-    letter-spacing: 2px;
-    transition: border-color 0.15s;
-  }
+  /* Arrival input */
+  .arrival-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .time-input { background: var(--bg3); border: 1px solid var(--border2); border-radius: var(--radius-sm); color: var(--text); font-family: 'DM Mono', monospace; font-size: 28px; font-weight: 300; width: 130px; padding: 10px 14px; outline: none; letter-spacing: 2px; transition: border-color 0.15s; }
   .time-input:focus { border-color: var(--green); }
   .time-input::placeholder { color: var(--text3); }
 
-  .btn {
-    padding: 10px 20px;
-    border-radius: var(--radius-sm);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    border: none;
-    transition: all 0.15s;
-  }
+  .btn { padding: 10px 20px; border-radius: var(--radius-sm); font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; border: none; transition: all 0.15s; }
   .btn-green { background: var(--green); color: #000; }
   .btn-green:hover { background: #5de0a5; }
   .btn-ghost { background: transparent; border: 1px solid var(--border2); color: var(--text2); }
   .btn-ghost:hover { background: var(--bg3); color: var(--text); }
   .btn-red { background: var(--red-dim); color: var(--red); border: 1px solid #4a1a2a; }
   .btn-red:hover { background: #5a1a2e; }
-  .btn-amber { background: var(--amber-dim); color: var(--amber); border: 1px solid #5a3d00; }
-  .btn-amber:hover { background: #5a4000; }
   .btn:disabled { opacity: 0.35; cursor: not-allowed; }
-
   .err-msg { font-size: 12px; color: var(--red); margin-top: 6px; display: none; }
 
   /* Active shift */
-  .shift-active {
-    display: none;
-  }
+  .shift-active { display: none; }
+
   .shift-hero {
     display: flex;
-    align-items: flex-end;
-    gap: 2rem;
+    align-items: stretch;
+    gap: 1.5rem;
     margin-bottom: 1.5rem;
-    flex-wrap: wrap;
   }
-  .shift-remaining {
-    font-family: 'DM Mono', monospace;
-    font-size: 64px;
-    font-weight: 300;
-    line-height: 1;
-    letter-spacing: -2px;
-    color: var(--text);
-  }
-  .shift-remaining.overtime { color: var(--amber); }
-  .shift-remaining-label { font-size: 13px; color: var(--text3); margin-bottom: 6px; }
 
-  .shift-meta { display: flex; flex-direction: column; gap: 8px; }
+  /* Left: countdown + meta */
+  .shift-left { flex: 1; min-width: 0; }
+  .shift-remaining-label { font-size: 12px; color: var(--text3); margin-bottom: 5px; letter-spacing: 0.04em; }
+  .shift-remaining { font-family: 'DM Mono', monospace; font-size: 60px; font-weight: 300; line-height: 1; letter-spacing: -2px; color: var(--text); }
+  .shift-remaining.overtime { color: var(--amber); }
+
+  .shift-meta { display: flex; flex-direction: column; gap: 7px; margin-top: 14px; }
   .shift-meta-row { font-size: 13px; color: var(--text2); }
   .shift-meta-row strong { color: var(--text); font-family: 'DM Mono', monospace; font-weight: 400; }
 
-  .progress-track {
-    height: 4px;
-    background: var(--bg4);
-    border-radius: 99px;
-    overflow: hidden;
-    margin-bottom: 6px;
+  /* Right: leave-at block */
+  .leave-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    min-width: 160px;
+    text-align: right;
+    gap: 4px;
   }
-  .progress-fill {
-    height: 100%;
-    background: var(--green);
-    border-radius: 99px;
-    transition: width 0.8s ease;
+  .leave-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text3);
   }
+  .leave-time {
+    font-family: 'DM Mono', monospace;
+    font-size: 52px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -1px;
+    color: var(--green);
+    margin: 4px 0 2px;
+  }
+  .leave-time.past { color: var(--amber); }
+  .leave-sub {
+    font-size: 11px;
+    color: var(--text3);
+  }
+  .leave-raw {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text3);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+  }
+  .leave-raw-time {
+    font-family: 'DM Mono', monospace;
+    font-size: 16px;
+    color: var(--text2);
+  }
+
+  /* Progress */
+  .progress-track { height: 4px; background: var(--bg4); border-radius: 99px; overflow: hidden; margin-bottom: 6px; }
+  .progress-fill { height: 100%; background: var(--green); border-radius: 99px; transition: width 0.8s ease; }
   .progress-fill.over { background: var(--amber); }
   .progress-label { font-size: 12px; color: var(--text3); text-align: right; font-family: 'DM Mono', monospace; }
 
-  .live-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--green-bg);
-    border: 1px solid var(--green-dim);
-    color: var(--green);
-    font-size: 11px;
-    font-weight: 500;
-    padding: 4px 10px;
-    border-radius: 99px;
-    letter-spacing: 0.08em;
-  }
-  .live-dot {
-    width: 6px; height: 6px;
-    background: var(--green);
-    border-radius: 50%;
-    animation: blink 1.4s infinite;
-  }
+  .live-pill { display: inline-flex; align-items: center; gap: 6px; background: var(--green-bg); border: 1px solid var(--green-dim); color: var(--green); font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 99px; letter-spacing: 0.08em; }
+  .live-dot { width: 6px; height: 6px; background: var(--green); border-radius: 50%; animation: blink 1.4s infinite; }
   @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
 
   /* History */
-  .history-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 14px;
-  }
-  .history-table th {
-    text-align: left;
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--text3);
-    padding: 0 10px 10px;
-    border-bottom: 1px solid var(--border);
-  }
-  .history-table td {
-    padding: 11px 10px;
-    border-bottom: 1px solid var(--border);
-    vertical-align: middle;
-  }
+  .history-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .history-table th { text-align: left; font-size: 10px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text3); padding: 0 10px 10px; border-bottom: 1px solid var(--border); }
+  .history-table td { padding: 11px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
   .history-table tr:last-child td { border-bottom: none; }
   .history-table tr:hover td { background: var(--bg3); }
   .mono { font-family: 'DM Mono', monospace; font-weight: 400; }
-  .tag {
-    display: inline-block;
-    font-size: 11px;
-    padding: 2px 8px;
-    border-radius: 99px;
-    font-weight: 500;
-  }
+  .tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 99px; font-weight: 500; }
   .tag-green { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-dim); }
   .tag-red { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-dim); }
   .tag-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-dim); }
-
-  .del-btn {
-    background: none;
-    border: none;
-    cursor: pointer;
-    color: var(--text3);
-    font-size: 16px;
-    padding: 2px 6px;
-    border-radius: 4px;
-    transition: all 0.1s;
-  }
+  .del-btn { background: none; border: none; cursor: pointer; color: var(--text3); font-size: 16px; padding: 2px 6px; border-radius: 4px; transition: all 0.1s; }
   .del-btn:hover { color: var(--red); background: var(--red-bg); }
-
-  .empty-history {
-    text-align: center;
-    color: var(--text3);
-    padding: 2.5rem 0;
-    font-size: 14px;
-  }
+  .empty-history { text-align: center; color: var(--text3); padding: 2.5rem 0; font-size: 14px; }
 
   /* Modal */
-  .modal-overlay {
-    position: fixed; inset: 0;
-    background: rgba(0,0,0,0.7);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    z-index: 100;
-    backdrop-filter: blur(2px);
-  }
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: none; align-items: center; justify-content: center; z-index: 100; backdrop-filter: blur(2px); }
   .modal-overlay.open { display: flex; }
-  .modal {
-    background: var(--bg2);
-    border: 1px solid var(--border2);
-    border-radius: var(--radius);
-    padding: 2rem;
-    width: 360px;
-    max-width: 90vw;
-  }
+  .modal { background: var(--bg2); border: 1px solid var(--border2); border-radius: var(--radius); padding: 2rem; width: 360px; max-width: 90vw; }
   .modal h3 { font-size: 16px; font-weight: 500; margin-bottom: 6px; }
   .modal p { font-size: 13px; color: var(--text2); margin-bottom: 1.5rem; }
   .modal-row { display: flex; gap: 10px; justify-content: flex-end; }
-
-  /* Edit surplus modal */
   .modal-field { margin-bottom: 1.25rem; }
   .modal-field label { display: block; font-size: 12px; color: var(--text2); margin-bottom: 6px; }
-  .modal-field input {
-    width: 100%;
-    background: var(--bg3);
-    border: 1px solid var(--border2);
-    border-radius: var(--radius-sm);
-    color: var(--text);
-    font-family: 'DM Mono', monospace;
-    font-size: 18px;
-    padding: 10px 12px;
-    outline: none;
-    transition: border-color 0.15s;
-  }
+  .modal-field input { width: 100%; background: var(--bg3); border: 1px solid var(--border2); border-radius: var(--radius-sm); color: var(--text); font-family: 'DM Mono', monospace; font-size: 18px; padding: 10px 12px; outline: none; transition: border-color 0.15s; }
   .modal-field input:focus { border-color: var(--green); }
   .modal-field small { font-size: 12px; color: var(--text3); margin-top: 4px; display: block; }
 
-  /* Scrollbar */
   ::-webkit-scrollbar { width: 6px; }
   ::-webkit-scrollbar-track { background: transparent; }
   ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
@@ -393,9 +203,10 @@
   @media (max-width: 700px) {
     .app-shell { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; }
     .sidebar { grid-row: auto; border-right: none; border-bottom: 1px solid var(--border); padding: 1.25rem; flex-direction: row; flex-wrap: wrap; gap: 1rem; }
-    .topbar { grid-column: 1; }
+    .shift-hero { flex-direction: column; }
+    .leave-block { align-items: flex-start; text-align: left; min-width: 0; width: 100%; }
+    .leave-raw { align-items: flex-start; }
     .main { padding: 1rem; }
-    .shift-remaining { font-size: 44px; }
   }
 </style>
 </head>
@@ -403,7 +214,6 @@
 
 <div class="app-shell">
 
-  <!-- Sidebar -->
   <aside class="sidebar">
     <div class="logo">Shift<span>.</span>log</div>
 
@@ -411,7 +221,7 @@
       <div class="sidebar-label">Settings</div>
       <div class="setting-row">
         <label>Workday (h)</label>
-        <input type="number" id="cfg-hours" value="8" min="1" max="24" step="0.5" title="Workday length in hours, e.g. 7.5">
+        <input type="number" id="cfg-hours" value="8" min="1" max="24" step="0.5">
       </div>
     </div>
 
@@ -419,115 +229,89 @@
       <div class="sidebar-label">Balance</div>
       <div class="surplus-display">
         <div class="s-label">Surplus / deficit</div>
-        <div class="s-value neg" id="sb-value">−00:02</div>
-        <div class="s-sub" id="sb-sub">behind schedule</div>
+        <div class="s-value zero" id="sb-value">+0:00</div>
+        <div class="s-sub" id="sb-sub">balanced</div>
       </div>
       <button class="sidebar-btn" onclick="openEditSurplus()">✎ &nbsp;Edit balance manually</button>
+      <button class="sidebar-btn" onclick="openLunchModal()">🍽 &nbsp;Log lunch break</button>
     </div>
 
     <div style="margin-top: auto;">
-      <div class="sidebar-label" style="margin-bottom:8px;">Quick links</div>
-      <button class="sidebar-btn" onclick="document.getElementById(&#39;history-card&#39;).scrollIntoView({behavior:&#39;smooth&#39;})">↓ &nbsp;View history</button>
+      <button class="sidebar-btn" onclick="document.getElementById('history-card').scrollIntoView({behavior:'smooth'})">↓ &nbsp;View history</button>
     </div>
   </aside>
 
-  <!-- Topbar -->
   <header class="topbar">
-    <span class="topbar-date" id="today-date-label">Tuesday, 26 May 2026</span>
-    <span class="live-pill" id="live-pill" style="display: inline-flex;"><span class="live-dot"></span> LIVE</span>
+    <span class="topbar-date" id="today-date-label">—</span>
+    <span class="live-pill" id="live-pill" style="display:none;"><span class="live-dot"></span> LIVE</span>
   </header>
 
-  <!-- Main -->
   <main class="main">
 
-    <!-- Today card -->
     <div class="card">
       <div class="card-title">Today</div>
 
-      <!-- Arrival input (shown when not started) -->
-      <div id="arrival-section" style="display: none;">
+      <div id="arrival-section">
         <div class="arrival-row">
           <input class="time-input" type="text" id="arrival-input" placeholder="08:30" maxlength="5" autocomplete="off">
           <button class="btn btn-green" onclick="startShift()">Clock in</button>
           <button class="btn btn-ghost" onclick="useNow()">Use current time</button>
         </div>
-        <div class="err-msg" id="arrival-err" style="display: none;">Enter a valid time like 08:30</div>
+        <div class="err-msg" id="arrival-err">Enter a valid time like 08:30</div>
       </div>
 
-      <!-- Active shift view -->
-      <div class="shift-active" id="shift-active" style="display: block;">
+      <div class="shift-active" id="shift-active">
         <div class="shift-hero">
-          <div>
+
+          <!-- Left: countdown + meta -->
+          <div class="shift-left">
             <div class="shift-remaining-label" id="remaining-label">Remaining (balance-adjusted)</div>
-            <div class="shift-remaining" id="remaining-big">08:22</div>
+            <div class="shift-remaining" id="remaining-big">--:--</div>
+            <div class="shift-meta">
+              <div class="shift-meta-row">Clocked in &nbsp;<strong id="meta-in">--:--</strong></div>
+              <div class="shift-meta-row">Elapsed &nbsp;<strong id="meta-elapsed">--:--</strong></div>
+              <div class="shift-meta-row">Raw shift remaining &nbsp;<strong id="meta-adj">--:--</strong></div>
+            </div>
           </div>
-          <div class="shift-meta">
-            <div class="shift-meta-row">Clocked in &nbsp;<strong id="meta-in">06:49</strong></div>
-            <div class="shift-meta-row">Shift ends &nbsp;<strong id="meta-end">15:19</strong></div>
-            <div class="shift-meta-row">Elapsed &nbsp;<strong id="meta-elapsed">00:10</strong></div>
-            <div class="shift-meta-row" id="meta-adj-row" style="padding-top:6px; border-top:1px solid var(--border); margin-top:4px;">Balance-adjusted &nbsp;<strong id="meta-adj" style="color: var(--text);">08:20 (raw shift)</strong></div>
+
+          <!-- Right: leave-at -->
+          <div class="leave-block">
+            <div class="leave-label">Leave at</div>
+            <div class="leave-time" id="leave-at">--:--</div>
+            <div class="leave-sub">balance-adjusted</div>
+            <div class="leave-raw">
+              <span>Raw shift end</span>
+              <span class="leave-raw-time" id="meta-end">--:--</span>
+            </div>
           </div>
+
         </div>
-        <div class="progress-track"><div class="progress-fill" id="prog-fill" style="width: 2%;"></div></div>
-        <div class="progress-label" id="prog-label">2%</div>
+
+        <div class="progress-track"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+        <div class="progress-label" id="prog-label">0%</div>
 
         <div style="margin-top:1.25rem; display:flex; gap:10px; flex-wrap:wrap;">
           <button class="btn btn-red" onclick="stopShift()">⏹ &nbsp;Stop working</button>
           <button class="btn btn-ghost" onclick="cancelShift()">Cancel / reset</button>
         </div>
       </div>
-
     </div>
 
-    <!-- History card -->
     <div class="card" id="history-card">
       <div class="card-title" style="margin-bottom:0.75rem;">History</div>
-      <div id="history-body"><table class="history-table">
-    <thead><tr>
-      <th>Date</th><th>In</th><th>Out</th><th>Worked</th><th>Δ Target</th><th></th>
-    </tr></thead>
-    <tbody><tr>
-      <td><span class="mono" style="color:var(--text2)">Tue, 26 May 2026</span></td>
-      <td class="mono">06:52</td>
-      <td class="mono">15:22</td>
-      <td class="mono">08:30</td>
-      <td><span class="tag tag-amber mono">+00:00</span></td>
-      <td><button class="del-btn" onclick="deleteEntry(0)" title="Delete">✕</button></td>
-    </tr><tr>
-      <td><span class="mono" style="color:var(--text2)">Mon, 25 May 2026</span></td>
-      <td class="mono">06:52</td>
-      <td class="mono">15:27</td>
-      <td class="mono">08:35</td>
-      <td><span class="tag tag-green mono">+00:05</span></td>
-      <td><button class="del-btn" onclick="deleteEntry(1)" title="Delete">✕</button></td>
-    </tr><tr>
-      <td><span class="mono" style="color:var(--text2)">Fri, 22 May 2026</span></td>
-      <td class="mono">06:50</td>
-      <td class="mono">15:20</td>
-      <td class="mono">08:30</td>
-      <td><span class="tag tag-amber mono">+00:00</span></td>
-      <td><button class="del-btn" onclick="deleteEntry(2)" title="Delete">✕</button></td>
-    </tr><tr>
-      <td><span class="mono" style="color:var(--text2)">Thu, 21 May 2026</span></td>
-      <td class="mono">06:51</td>
-      <td class="mono">15:26</td>
-      <td class="mono">08:35</td>
-      <td><span class="tag tag-green mono">+00:05</span></td>
-      <td><button class="del-btn" onclick="deleteEntry(3)" title="Delete">✕</button></td>
-    </tr></tbody>
-  </table></div>
+      <div id="history-body"></div>
     </div>
 
   </main>
 </div>
 
-<!-- Confirm stop modal -->
+<!-- Stop modal -->
 <div class="modal-overlay" id="modal-stop">
   <div class="modal">
     <h3>Stop working?</h3>
-    <p id="modal-stop-msg">Worked 00:06 — that's −08:24 vs target. Balance will update.</p>
+    <p id="modal-stop-msg">This will log your shift and update your balance.</p>
     <div class="modal-row">
-      <button class="btn btn-ghost" onclick="closeModal(&#39;modal-stop&#39;)">Keep going</button>
+      <button class="btn btn-ghost" onclick="closeModal('modal-stop')">Keep going</button>
       <button class="btn btn-red" onclick="confirmStop()">Yes, stop</button>
     </div>
   </div>
@@ -538,70 +322,77 @@
   <div class="modal">
     <h3>Edit balance</h3>
     <div class="modal-field">
-      <label>Current surplus/deficit in minutes (negative = deficit)</label>
+      <label>Balance in minutes (negative = deficit)</label>
       <input type="number" id="surplus-input" placeholder="e.g. -30">
-      <small>Current balance: <span id="surplus-current-label">-14</span> min</small>
+      <small>Current: <span id="surplus-current-label">0</span> min</small>
     </div>
     <div class="modal-row">
-      <button class="btn btn-ghost" onclick="closeModal(&#39;modal-surplus&#39;)">Cancel</button>
+      <button class="btn btn-ghost" onclick="closeModal('modal-surplus')">Cancel</button>
       <button class="btn btn-green" onclick="saveSurplus()">Save</button>
     </div>
   </div>
 </div>
 
-<!-- Confirm delete modal -->
+<!-- Delete modal -->
 <div class="modal-overlay" id="modal-delete">
   <div class="modal">
     <h3>Delete entry?</h3>
     <p>This will remove the log and reverse its effect on your balance.</p>
     <div class="modal-row">
-      <button class="btn btn-ghost" onclick="closeModal(&#39;modal-delete&#39;)">Cancel</button>
+      <button class="btn btn-ghost" onclick="closeModal('modal-delete')">Cancel</button>
       <button class="btn btn-red" onclick="confirmDelete()">Delete</button>
     </div>
   </div>
 </div>
 
+
+<!-- Lunch modal -->
+<div class="modal-overlay" id="modal-lunch">
+  <div class="modal">
+    <h3>Log lunch break</h3>
+    <div class="modal-field">
+      <label>Lunch duration in minutes</label>
+      <input type="number" id="lunch-input" placeholder="e.g. 45" min="1" max="480">
+      <small>This will be subtracted from your balance (added to deficit).</small>
+    </div>
+    <div class="modal-row">
+      <button class="btn btn-ghost" onclick="closeModal('modal-lunch')">Cancel</button>
+      <button class="btn btn-green" onclick="saveLunch()">Add to deficit</button>
+    </div>
+  </div>
+</div>
+
 <script>
-// ── State ──────────────────────────────────────────────────────────────────
 let state = {
-  workdayMinutes: 480,   // 8h default
+  workdayMinutes: 480,
   surplusMinutes: 0,
-  activeShift: null,     // { arrivalMinutes, date }
-  history: []            // [{ date, arrivalMinutes, departMinutes, deltaMinutes }]
+  activeShift: null,
+  history: []
 };
 let ticker = null;
 let pendingDeleteIndex = null;
 let pendingStopMinutes = null;
 
-// ── Persistence ────────────────────────────────────────────────────────────
-function save() {
-  localStorage.setItem('shiftlog_v2', JSON.stringify(state));
-}
+function save() { localStorage.setItem('shiftlog_v2', JSON.stringify(state)); }
 function load() {
   const raw = localStorage.getItem('shiftlog_v2');
-  if (raw) {
-    try { state = JSON.parse(raw); } catch(e) {}
-  }
-  // sync settings UI
+  if (raw) { try { state = JSON.parse(raw); } catch(e) {} }
   document.getElementById('cfg-hours').value = (state.workdayMinutes / 60).toString();
 }
 
-// ── Settings ───────────────────────────────────────────────────────────────
 document.getElementById('cfg-hours').addEventListener('change', () => {
   const v = parseFloat(document.getElementById('cfg-hours').value);
-  if (!isNaN(v) && v > 0) {
-    state.workdayMinutes = Math.round(v * 60);
-    save();
-  }
+  if (!isNaN(v) && v > 0) { state.workdayMinutes = Math.round(v * 60); save(); tick(); }
 });
 
-// ── Helpers ────────────────────────────────────────────────────────────────
 function pad(n) { return String(Math.abs(Math.floor(n))).padStart(2, '0'); }
 function minToHHMM(m) { return pad(m / 60) + ':' + pad(m % 60); }
-function signedHHMM(m) {
-  const s = m < 0 ? '−' : '+';
-  return s + minToHHMM(Math.abs(m));
+function clockTime(m) {
+  // convert total minutes to a wall-clock HH:MM (wraps at 24h)
+  const t = ((m % 1440) + 1440) % 1440;
+  return pad(t / 60) + ':' + pad(t % 60);
 }
+function signedHHMM(m) { return (m < 0 ? '−' : '+') + minToHHMM(Math.abs(m)); }
 function parseHHMM(s) {
   const m = s.trim().match(/^(\d{1,2}):(\d{2})$/);
   if (!m) return null;
@@ -609,35 +400,35 @@ function parseHHMM(s) {
   if (h > 23 || min > 59) return null;
   return h * 60 + min;
 }
-function nowMinutes() {
-  const n = new Date();
-  return n.getHours() * 60 + n.getMinutes();
-}
-function todayStr() {
-  const n = new Date();
-  return n.toISOString().slice(0, 10);
-}
-function formatDate(iso) {
-  const d = new Date(iso + 'T00:00:00');
-  return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
-}
-function todayFull() {
-  return new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-}
+function nowMinutes() { const n = new Date(); return n.getHours() * 60 + n.getMinutes(); }
+function todayStr() { return new Date().toISOString().slice(0, 10); }
+function formatDate(iso) { return new Date(iso + 'T00:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }); }
+function todayFull() { return new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); }
 
-// ── Surplus UI ─────────────────────────────────────────────────────────────
 function updateSurplusUI() {
   const el = document.getElementById('sb-value');
   const sub = document.getElementById('sb-sub');
   const m = state.surplusMinutes;
   el.textContent = signedHHMM(m);
   el.className = 's-value ' + (m > 0 ? 'pos' : m < 0 ? 'neg' : 'zero');
-  if (m > 0) sub.textContent = 'ahead of schedule';
-  else if (m < 0) sub.textContent = 'behind schedule';
-  else sub.textContent = 'balanced';
+  sub.textContent = m > 0 ? 'ahead of schedule' : m < 0 ? 'behind schedule' : 'balanced';
+  // also update leave-at if shift is active
+  if (state.activeShift) updateLeaveAt();
 }
 
-// ── Clock-in ───────────────────────────────────────────────────────────────
+function updateLeaveAt() {
+  const arr = state.activeShift.arrivalMinutes;
+  // raw end = arrival + workday
+  const rawEnd = arr + state.workdayMinutes;
+  // adjusted end = arrival + workday - surplus (surplus lets you leave sooner)
+  const adjEnd = rawEnd - state.surplusMinutes;
+  const leaveEl = document.getElementById('leave-at');
+  leaveEl.textContent = clockTime(adjEnd);
+  const now = nowMinutes();
+  leaveEl.className = 'leave-time' + (now > adjEnd ? ' past' : '');
+  document.getElementById('meta-end').textContent = clockTime(rawEnd);
+}
+
 function useNow() {
   const n = new Date();
   document.getElementById('arrival-input').value = pad(n.getHours()) + ':' + pad(n.getMinutes());
@@ -659,14 +450,12 @@ function cancelShift() {
   hideActiveShift();
 }
 
-// ── Active shift display ───────────────────────────────────────────────────
 function showActiveShift() {
   document.getElementById('arrival-section').style.display = 'none';
   document.getElementById('shift-active').style.display = 'block';
   document.getElementById('live-pill').style.display = 'inline-flex';
   document.getElementById('meta-in').textContent = minToHHMM(state.activeShift.arrivalMinutes);
-  const endMin = state.activeShift.arrivalMinutes + state.workdayMinutes;
-  document.getElementById('meta-end').textContent = minToHHMM(endMin % (24 * 60));
+  updateLeaveAt();
   tick();
   ticker = setInterval(tick, 15000);
 }
@@ -683,7 +472,6 @@ function tick() {
   const now = nowMinutes();
   const elapsed = now - state.activeShift.arrivalMinutes;
   const remaining = state.workdayMinutes - elapsed;
-  // surplus > 0 = banked time, can leave sooner; surplus < 0 = deficit, must stay longer
   const adjRemaining = remaining - state.surplusMinutes;
   const pct = Math.min(100, Math.max(0, (elapsed / state.workdayMinutes) * 100));
 
@@ -701,12 +489,15 @@ function tick() {
 
   const adjEl = document.getElementById('meta-adj');
   if (remaining >= 0) {
-    adjEl.textContent = minToHHMM(remaining) + ' (raw shift)';
+    adjEl.textContent = minToHHMM(remaining);
     adjEl.style.color = 'var(--text)';
   } else {
-    adjEl.textContent = '+' + minToHHMM(-remaining) + ' overtime';
+    adjEl.textContent = '+' + minToHHMM(-remaining) + ' OT';
     adjEl.style.color = 'var(--amber)';
   }
+
+  // keep leave-at up to date (past styling)
+  updateLeaveAt();
 
   document.getElementById('meta-elapsed').textContent = minToHHMM(elapsed);
   const fill = document.getElementById('prog-fill');
@@ -715,14 +506,13 @@ function tick() {
   document.getElementById('prog-label').textContent = Math.round(pct) + '%';
 }
 
-// ── Stop working ───────────────────────────────────────────────────────────
 function stopShift() {
   const now = nowMinutes();
   pendingStopMinutes = now;
   const elapsed = now - state.activeShift.arrivalMinutes;
   const delta = elapsed - state.workdayMinutes;
-  const msg = `Worked ${minToHHMM(elapsed)} — that's ${delta >= 0 ? '+' : '−'}${minToHHMM(Math.abs(delta))} vs target. Balance will update.`;
-  document.getElementById('modal-stop-msg').textContent = msg;
+  document.getElementById('modal-stop-msg').textContent =
+    `Worked ${minToHHMM(elapsed)} — that's ${delta >= 0 ? '+' : '−'}${minToHHMM(Math.abs(delta))} vs target. Balance will update.`;
   openModal('modal-stop');
 }
 function confirmStop() {
@@ -731,13 +521,7 @@ function confirmStop() {
   const dep = pendingStopMinutes;
   const elapsed = dep - arr;
   const delta = elapsed - state.workdayMinutes;
-
-  state.history.unshift({
-    date: state.activeShift.date,
-    arrivalMinutes: arr,
-    departMinutes: dep,
-    deltaMinutes: delta
-  });
+  state.history.unshift({ date: state.activeShift.date, arrivalMinutes: arr, departMinutes: dep, deltaMinutes: delta });
   state.surplusMinutes += delta;
   state.activeShift = null;
   save();
@@ -747,20 +531,12 @@ function confirmStop() {
   renderHistory();
 }
 
-// ── History ────────────────────────────────────────────────────────────────
 function renderHistory() {
   const body = document.getElementById('history-body');
-  if (!state.history.length) {
-    body.innerHTML = '<div class="empty-history">No logged shifts yet.</div>';
-    return;
-  }
-  let rows = state.history.map((e, i) => {
+  if (!state.history.length) { body.innerHTML = '<div class="empty-history">No logged shifts yet.</div>'; return; }
+  const rows = state.history.map((e, i) => {
     const elapsed = e.departMinutes - e.arrivalMinutes;
     const d = e.deltaMinutes;
-    const tagClass = d > 0 ? 'tag-green' : d < 0 ? 'tag-red' : 'tag-amber';
-    const tagLabel = d > 0 ? 'Early out / Short' : d < 0 ? (d < 0 && elapsed > 0 ? 'Short' : 'Late') : 'On time';
-    // Actually: delta positive = worked more = surplus; negative = worked less = deficit
-    const tagText = d >= 0 ? (d === 0 ? 'On time' : 'Surplus') : 'Deficit';
     const tagC = d > 0 ? 'tag-green' : d < 0 ? 'tag-red' : 'tag-amber';
     return `<tr>
       <td><span class="mono" style="color:var(--text2)">${formatDate(e.date)}</span></td>
@@ -771,29 +547,20 @@ function renderHistory() {
       <td><button class="del-btn" onclick="deleteEntry(${i})" title="Delete">✕</button></td>
     </tr>`;
   }).join('');
-  body.innerHTML = `<table class="history-table">
-    <thead><tr>
-      <th>Date</th><th>In</th><th>Out</th><th>Worked</th><th>Δ Target</th><th></th>
-    </tr></thead>
-    <tbody>${rows}</tbody>
-  </table>`;
+  body.innerHTML = `<table class="history-table"><thead><tr>
+    <th>Date</th><th>In</th><th>Out</th><th>Worked</th><th>Δ Target</th><th></th>
+  </tr></thead><tbody>${rows}</tbody></table>`;
 }
 
-function deleteEntry(i) {
-  pendingDeleteIndex = i;
-  openModal('modal-delete');
-}
+function deleteEntry(i) { pendingDeleteIndex = i; openModal('modal-delete'); }
 function confirmDelete() {
   closeModal('modal-delete');
   const e = state.history[pendingDeleteIndex];
   state.surplusMinutes -= e.deltaMinutes;
   state.history.splice(pendingDeleteIndex, 1);
-  save();
-  updateSurplusUI();
-  renderHistory();
+  save(); updateSurplusUI(); renderHistory();
 }
 
-// ── Edit surplus ───────────────────────────────────────────────────────────
 function openEditSurplus() {
   document.getElementById('surplus-current-label').textContent = state.surplusMinutes;
   document.getElementById('surplus-input').value = state.surplusMinutes;
@@ -801,35 +568,37 @@ function openEditSurplus() {
 }
 function saveSurplus() {
   const v = parseInt(document.getElementById('surplus-input').value);
-  if (!isNaN(v)) {
-    state.surplusMinutes = v;
-    save();
-    updateSurplusUI();
-  }
+  if (!isNaN(v)) { state.surplusMinutes = v; save(); updateSurplusUI(); if (state.activeShift) tick(); }
   closeModal('modal-surplus');
 }
 
-// ── Modals ─────────────────────────────────────────────────────────────────
+
+function openLunchModal() {
+  document.getElementById('lunch-input').value = '';
+  openModal('modal-lunch');
+}
+function saveLunch() {
+  const v = parseInt(document.getElementById('lunch-input').value);
+  if (!isNaN(v) && v > 0) {
+    state.surplusMinutes -= v;
+    save();
+    updateSurplusUI();
+    if (state.activeShift) tick();
+  }
+  closeModal('modal-lunch');
+}
 function openModal(id) { document.getElementById(id).classList.add('open'); }
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 document.querySelectorAll('.modal-overlay').forEach(o => {
   o.addEventListener('click', e => { if (e.target === o) o.classList.remove('open'); });
 });
 
-// ── Init ───────────────────────────────────────────────────────────────────
 load();
 document.getElementById('today-date-label').textContent = todayFull();
 updateSurplusUI();
 renderHistory();
-
-if (state.activeShift) {
-  showActiveShift();
-}
-
-document.getElementById('arrival-input').addEventListener('keydown', e => {
-  if (e.key === 'Enter') startShift();
-});
+if (state.activeShift) showActiveShift();
+document.getElementById('arrival-input').addEventListener('keydown', e => { if (e.key === 'Enter') startShift(); });
 </script>
-
-
-</body></html>
+</body>
+</html>
